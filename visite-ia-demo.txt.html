@@ -1,0 +1,256 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!doctype html&gt;</p>
+<p class="p1">&lt;html lang="fr"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="utf-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Visite IA – Démo&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width,initial-scale=1" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>:root { --bg:#f6f7fb; --card:#fff; --text:#0f172a; --muted:#6b7280; --brand:#3b82f6; --chip:#eef2ff; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.wrap{max-width:1100px;margin:24px auto;padding:0 16px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card{background:var(--card);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.06);overflow:hidden}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #e5e7eb}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.body{display:grid;grid-template-columns:2fr 1fr;gap:0;border-top-left-radius:0}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.viewer{position:relative;min-height:420px;background:#e5e7eb}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.viewer img{width:100%;height:100%;object-fit:cover;display:block}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.hotspot{position:absolute;padding:6px 10px;border-radius:999px;background:var(--chip);color:#374151;font-size:13px;</p>
+<p class="p1"><span class="Apple-converted-space">             </span>display:flex;align-items:center;gap:6px;border:1px solid #e5e7eb;box-shadow:0 1px 0 rgba(0,0,0,.03)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.hotspot i{width:18px;height:18px;border-radius:999px;background:#dbeafe;display:inline-block}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.controls{position:absolute;left:16px;bottom:16px;display:flex;gap:8px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.pill{background:rgba(255,255,255,.9);backdrop-filter:saturate(180%) blur(6px);border:1px solid #e5e7eb;padding:8px 10px;border-radius:12px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.tabs{display:flex;gap:12px;margin-top:8px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.tab{padding:6px 10px;border-radius:10px;border:1px solid #e5e7eb;background:#fff;font-size:14px;cursor:pointer}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.tab.active{background:var(--brand);border-color:var(--brand);color:#fff}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.narrationBar{position:absolute;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);padding:10px 16px;border-top:1px solid #e5e7eb;display:flex;align-items:center;gap:10px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.narrationText{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#111827}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.puppet{position:absolute;right:12px;bottom:12px;width:84px;height:84px;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center;border:1px solid #e5e7eb;box-shadow:0 6px 20px rgba(0,0,0,.08)}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.puppet img{width:70px;height:70px;object-fit:contain}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.side{border-left:1px solid #e5e7eb;background:#fafafa;display:flex;flex-direction:column;min-height:420px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.sideHead{padding:14px 16px;border-bottom:1px solid #e5e7eb;font-weight:600}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.chat{flex:1;overflow:auto;padding:12px 12px 0}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.msg{max-width:90%;padding:10px 12px;border-radius:12px;margin:6px 0;line-height:1.35;font-size:15px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.me{margin-left:auto;background:#dbeafe}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.bot{background:#fff;border:1px solid #e5e7eb}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.chatActions{padding:12px;border-top:1px solid #e5e7eb;display:flex;gap:8px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.chatActions input{flex:1;padding:10px 12px;border-radius:12px;border:1px solid #d1d5db;font-size:15px}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.chatActions button{padding:10px 14px;border-radius:12px;border:0;background:var(--brand);color:#fff;font-weight:600;cursor:pointer}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.lead{padding:12px;border-top:1px dashed #e5e7eb}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.lead button{width:100%;padding:10px 14px;border-radius:10px;border:0;background:#2563eb;color:#fff;font-weight:600;cursor:pointer}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width:960px){ .body{grid-template-columns:1fr} .side{min-height:auto} }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="wrap"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="head"&gt;&lt;div&gt;&lt;strong&gt;3P rénové – 72 m² – Nice&lt;/strong&gt;&lt;/div&gt;&lt;div style="color:#111827;font-weight:700"&gt;520 000 €&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="body"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- VIEWER (ici une simple photo; plus tard: Matterport iFrame ou 360 viewer) --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="viewer" id="viewer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;img id="roomImage" src="https://images.unsplash.com/photo-1505692952047-1a78307da8f3?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="Salon" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="hotspot" style="left:20px;top:24px"&gt;&lt;i&gt;&lt;/i&gt;Exposition Sud&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="hotspot" style="left:40%;bottom:30%"&gt;&lt;i&gt;&lt;/i&gt;Baie vitrée&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="controls pill"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div&gt;🎧&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="tabs"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button class="tab active" data-room="salon"&gt;Salon&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button class="tab" data-room="cuisine"&gt;Cuisine&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button class="tab" data-room="chambre"&gt;Chambre&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="narrationBar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="narrationText" class="narrationText"&gt;Bienvenue dans le salon de 22,5 m².&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;!-- Petit personnage --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="puppet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;img id="puppet" src="petit-ami-closed.png" alt="Assistant" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- CHAT --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="side"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="sideHead"&gt;Assistant IA&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="chat" class="chat"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="chatActions"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input id="question" placeholder="Pose ta question… (charges, DPE, copro…)" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button id="send"&gt;Envoyer&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="lead"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button id="ctaLead"&gt;Être rappelé&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">/* -------------------- Données du bien (source de vérité) -------------------- */</p>
+<p class="p1">const DATA = {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>prix: 520000,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>surface_totale: 72,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>charges_mensuelles: 150,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>dpe: "C",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>copro: "Aucune procédure connue",</p>
+<p class="p1"><span class="Apple-converted-space">  </span>rooms: {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>salon: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>titre: "Salon",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>image: "https://images.unsplash.com/photo-1505692952047-1a78307da8f3?q=80&amp;w=1200&amp;auto=format&amp;fit=crop",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>narration: "Bienvenue 👋 Ici, le salon de 22,5 m², exposé Sud. La baie vitrée de 3 m apporte une belle lumière toute la journée. Parquet rénové en 2023, clim pour le confort été/hiver. Dites-moi si vous voulez les charges ou le DPE.",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>cuisine: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>titre: "Cuisine",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>image: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&amp;w=1200&amp;auto=format&amp;fit=crop",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>narration: "Voici la cuisine semi-ouverte de 9,8 m², électroménager inclus et rangements. On reste connecté à la pièce de vie. Vous voulez la liste des équipements ou le plan exact ?",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>chambre: {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>titre: "Chambre",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>image: "https://images.unsplash.com/photo-1505691723518-36a5ac3b2a59?q=80&amp;w=1200&amp;auto=format&amp;fit=crop",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>narration: "La chambre principale fait 12,4 m², au calme sur cour, avec placard intégré. On peut envisager un coin bureau. Besoin d'infos sur l'isolation ou la copro ?",</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">};</p>
+<p class="p2"><br></p>
+<p class="p1">/* -------------------- État &amp; règles d’automatisation -------------------- */</p>
+<p class="p1">let activeRoom = "salon";</p>
+<p class="p1">let lastPlayedAt = {}; <span class="Apple-converted-space">        </span>// { roomId: timestamp }</p>
+<p class="p1">const COOLDOWN_MS = 25000; <span class="Apple-converted-space">    </span>// ne pas relancer avant 25s</p>
+<p class="p1">let speakingInterval = null; <span class="Apple-converted-space">  </span>// pour animer la bouche</p>
+<p class="p2"><br></p>
+<p class="p1">const chatEl = document.getElementById('chat');</p>
+<p class="p1">const narrationTextEl = document.getElementById('narrationText');</p>
+<p class="p1">const roomImageEl = document.getElementById('roomImage');</p>
+<p class="p1">const puppetEl = document.getElementById('puppet');</p>
+<p class="p2"><br></p>
+<p class="p1">/* -------------------- Fonctions utilitaires -------------------- */</p>
+<p class="p1">function appendMsg(text, who = 'bot') {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const div = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>div.className = `msg ${who==='me' ? 'me' : 'bot'}`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>div.textContent = text;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>chatEl.appendChild(div);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>chatEl.scrollTop = chatEl.scrollHeight;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function speakText(text) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// TTS navigateur (simple et gratuit)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const u = new SpeechSynthesisUtterance(text);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>u.lang = 'fr-FR';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Animation bouche on/off pendant la parole</p>
+<p class="p1"><span class="Apple-converted-space">    </span>u.onstart = () =&gt; startMouth();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>u.onend = () =&gt; stopMouth();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>speechSynthesis.cancel();<span class="Apple-converted-space">  </span>// stoppe toute lecture en cours</p>
+<p class="p1"><span class="Apple-converted-space">    </span>speechSynthesis.speak(u);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>} catch (e) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// si pas de TTS, on n'anime pas</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function startMouth() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>stopMouth();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let open = false;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>speakingInterval = setInterval(()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>puppetEl.src = open ? 'petit-ami-closed.png' : 'petit-ami-open.png';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>open = !open;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}, 90); // 11 toggles/sec ~ effet parole</p>
+<p class="p1">}</p>
+<p class="p1">function stopMouth() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (speakingInterval) clearInterval(speakingInterval);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>speakingInterval = null;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>puppetEl.src = 'petit-ami-closed.png';</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* -------------------- Narration à l’entrée de pièce -------------------- */</p>
+<p class="p1">function enterRoom(roomId) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!DATA.rooms[roomId]) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// anti-relance (cooldown sur même pièce)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const now = Date.now();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (activeRoom === roomId &amp;&amp; now - (lastPlayedAt[roomId]||0) &lt; COOLDOWN_MS) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>activeRoom = roomId;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>roomImageEl.src = DATA.rooms[roomId].image;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>narrationTextEl.textContent = DATA.rooms[roomId].narration;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Visuel: onglet actif</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.querySelectorAll('.tab').forEach(t=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>t.classList.toggle('active', t.dataset.room === roomId);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 1) on pousse la narration dans le chat (transcript)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>appendMsg(DATA.rooms[roomId].narration, 'bot');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 2) on lit la narration à voix haute (avatar parle)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>speakText(DATA.rooms[roomId].narration);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 3) on mémorise le déclenchement</p>
+<p class="p1"><span class="Apple-converted-space">  </span>lastPlayedAt[roomId] = now;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* -------------------- Q&amp;A super simple (MVP fiable) -------------------- */</p>
+<p class="p1">function answerFromData(q) {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const s = q.toLowerCase();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (s.includes('charge')) return `Charges mensuelles : ${DATA.charges_mensuelles} €`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (s.includes('dpe')) return `DPE : ${DATA.dpe}`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (s.includes('prix') || s.includes('coût') || s.includes('cout')) return `Prix demandé : ${DATA.prix.toLocaleString('fr-FR')} €`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (s.includes('surface')) return `Surface totale : ${DATA.surface_totale} m²`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (s.includes('copro')) return `Copropriété : ${DATA.copro}`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// info non dispo -&gt; propose rappel</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return `Information non disponible ici. Je peux demander à un conseiller de vous rappeler si vous voulez.`;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">/* -------------------- Events UI -------------------- */</p>
+<p class="p1">document.querySelectorAll('.tab').forEach(btn=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>btn.addEventListener('click', ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>enterRoom(btn.dataset.room);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById('send').addEventListener('click', ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const input = document.getElementById('question');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const text = input.value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (!text) return;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Pause parole en cours si nécessaire</p>
+<p class="p1"><span class="Apple-converted-space">  </span>speechSynthesis.cancel(); stopMouth();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>appendMsg(text, 'me');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const reply = answerFromData(text);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>appendMsg(reply, 'bot');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// bouton "écouter" implicite: on lit la réponse tout de suite (tu peux le mettre en option)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>speakText(reply);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>input.value = '';</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById('question').addEventListener('keydown', (e)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if (e.key==='Enter') document.getElementById('send').click();</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">document.getElementById('ctaLead').addEventListener('click', ()=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>alert('Ici tu ouvres le formulaire email/tel (soft gate) et tu envoies le lead vers Google Sheet/CRM.');</p>
+<p class="p1">});</p>
+<p class="p2"><br></p>
+<p class="p1">/* -------------------- Lancement initial -------------------- */</p>
+<p class="p1">enterRoom('salon'); // simule "entrée dans la 1re pièce"</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
